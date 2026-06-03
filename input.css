@@ -1,0 +1,251 @@
+
+@tailwind base;
+
+@layer base {
+  *, *::before, *::after {
+    box-sizing: border-box;
+  }
+
+  html {
+    line-height: 1.5;
+    -webkit-text-size-adjust: 100%;
+    -moz-text-size-adjust: 100%;
+    text-size-adjust: 100%;
+    -moz-tab-size: 4;
+    tab-size: 4;
+    font-family: ui-sans-serif, system-ui, sans-serif, Apple Color Emoji, Segoe UI Emoji, Segoe UI Symbol, Noto Color Emoji;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  body {
+    margin: 0;
+    line-height: inherit;
+  }
+
+  button,
+  [role="button"] {
+    
+    -webkit-appearance: button;
+    appearance: button;
+    cursor: pointer;
+  }
+
+  button,
+  input:where([type='button']),
+  input:where([type='reset']),
+  input:where([type='submit']) {
+    
+    -webkit-appearance: button;
+    appearance: button;
+    background-color: transparent;
+    background-image: none;
+  }
+
+  [type='search'] {
+    
+    -webkit-appearance: textfield;
+    appearance: textfield;
+    outline-offset: -2px;
+  }
+
+  ::-webkit-search-decoration {
+    -webkit-appearance: none;
+  }
+
+  ::-webkit-file-upload-button {
+    
+    -webkit-appearance: button;
+    appearance: button;
+    font: inherit;
+  }
+
+  summary {
+    display: list-item;
+  }
+
+  blockquote,
+  dl,
+  dd,
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6,
+  hr,
+  figure,
+  p,
+  pre {
+    margin: 0;
+  }
+
+  fieldset {
+    margin: 0;
+    padding: 0;
+  }
+
+  legend {
+    padding: 0;
+  }
+
+  ol,
+  ul,
+  menu {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+
+  dialog {
+    padding: 0;
+  }
+
+  textarea {
+    resize: vertical;
+  }
+
+  input::-moz-placeholder,
+  textarea::-moz-placeholder {
+    opacity: 1;
+    color: #9ca3af;
+  }
+
+  input::placeholder,
+  textarea::placeholder {
+    opacity: 1;
+    color: #9ca3af;
+  }
+
+  :disabled {
+    cursor: default;
+  }
+
+  img,
+  svg,
+  video,
+  canvas,
+  audio,
+  iframe,
+  embed,
+  object {
+    display: block;
+  }
+
+  img,
+  video {
+    max-width: 100%;
+    height: auto;
+  }
+}
+
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  body {
+    @apply bg-body-gradient font-montserrat text-primary min-h-[100svh] m-0;
+  }
+}
+
+@layer components {
+  /* Extracción 1: Botón Primario (Réplica PEC 2) */
+  .btn-primary {
+    @apply inline-block uppercase tracking-[0.3em] font-semibold px-12 py-5 bg-warning text-primary border border-warning transition-all duration-300 rounded-none hover:-translate-y-0.5 hover:bg-[#f4b61a] hover:shadow-[0_0.85rem_1.5rem_rgba(30,57,103,0.18)];
+  }
+
+  /* Extracción 2: Botón Outline (Réplica PEC 2) */
+  .btn-outline-secondary {
+    @apply inline-block uppercase tracking-[0.3em] font-semibold px-12 py-5 border border-white/80 text-white transition-all duration-300 rounded-none hover:-translate-y-0.5 hover:bg-white/[.14] hover:border-warning;
+  }
+
+  /* Extracción 3: Círculos de Ponentes (Réplica PEC 2) */
+  .speaker-avatar-circle {
+    @apply w-32 h-32 rounded-[165px] flex items-center justify-center bg-secondary text-white font-bold overflow-hidden mb-4;
+  }
+
+  .site-header {
+    @apply sticky top-0 z-[100] bg-header-gradient py-4 border-b border-warning/[.18] transition-all duration-300;
+  }
+
+  /* Hero Poster Layout - Réplica exacta de la estructura Grid de PEC 2 */
+  .hero-poster {
+    @apply relative grid grid-cols-1 md:grid-cols-[minmax(0,1fr)_minmax(28rem,42rem)] items-center justify-items-center md:justify-items-end text-center md:text-left gap-8 min-h-[calc(100svh-6rem)] w-screen ml-[calc(50%-50vw)] mr-[calc(50%-50vw)] left-1/2 -translate-x-1/2 bg-transparent text-white overflow-hidden;
+  }
+
+  .hero-poster::before {
+    @apply content-[''] absolute inset-0 bg-hero-overlay z-0;
+  }
+
+  .hero-visual {
+    @apply absolute inset-0 block bg-primary/[.55] bg-cover bg-center bg-no-repeat z-0 border-none rounded-none;
+  }
+
+  .hero-copy {
+    @apply relative z-10 w-full max-w-[80%] md:max-w-[40rem] mt-24 md:mt-0 bg-white/[.16] border border-white/[.22] shadow-[0_0.75rem_2rem_rgba(30,57,103,0.18)] backdrop-blur-[18px] rounded-[2rem] p-8 md:p-10;
+  }
+
+  .hero-copy h1 {
+    @apply text-[clamp(1.8rem,8vw,2.4rem)] md:text-[clamp(2.5rem,3vw,4.25rem)] mt-4 mb-5 leading-[1.05] text-white;
+  }
+
+  .hero-copy .eyebrow {
+    @apply m-0 uppercase tracking-[0.35rem] font-bold text-secondary;
+  }
+
+  .hero-copy .lead {
+    @apply m-0 mt-5 text-white/[.82];
+  }
+
+  .hero-actions {
+    @apply flex flex-wrap justify-center md:justify-start gap-4 mt-8;
+  }
+
+  /* Estructura de Página de Artículo - Réplica PEC 2 */
+  .page-wrapper {
+    @apply w-full m-0 py-6 px-5 grid gap-10;
+  }
+
+  .article-hero {
+    @apply grid place-items-center text-center gap-6 py-12 px-6 bg-aqua/[.10] rounded-[2rem] mb-8;
+  }
+
+  .article-hero-visual {
+    @apply w-24 h-24 rounded-[1.5rem] grid place-items-center bg-white/[.92] border border-black/[.08] overflow-hidden;
+  }
+
+  .article-hero .eyebrow {
+    @apply m-0 uppercase tracking-[0.3rem] font-bold text-secondary;
+  }
+
+  .article-body {
+    @apply grid gap-7 grid-cols-1 p-8 md:p-10;
+  }
+
+  /* Media query para el layout de dos columnas en escritorio */
+  @media (min-width: 56rem) {
+    .article-body {
+      @apply grid-cols-[minmax(0,1.3fr)_minmax(22rem,1fr)];
+    }
+  }
+
+  .article-copy {
+    @apply leading-[1.8];
+  }
+
+  .article-copy blockquote {
+    @apply my-6 p-6 border-l-[6px] border-secondary bg-secondary/[.10] italic text-xl;
+  }
+
+  .article-figure {
+    @apply m-0 overflow-hidden rounded-[1rem] mb-4;
+  }
+
+  .badge-secondary {
+    @apply inline-block font-semibold px-3 py-2 rounded-full bg-secondary text-white text-xs uppercase mb-2;
+  }
+
+  /* Lógica Header Absolute para Home */
+  .page-home .site-header {
+    @apply absolute top-0 left-0 w-full bg-transparent bg-none border-b border-white/[.18] shadow-none !important;
+  }
+}

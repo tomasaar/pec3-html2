@@ -1,0 +1,5 @@
+{
+  "css.lint.unknownAtRules": "ignore",
+  "css.lint.validProperties": ["text-size-adjust"],
+  "tailwindCSS.includeLanguages": { "plaintext": "html" }
+}

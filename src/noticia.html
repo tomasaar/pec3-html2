@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Jornadas de Artesanía | Agenda</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" integrity="sha512-iecdLmaskl7CVkqkXNQ/ZH/XLlvWZOJyj7Yy7tcenmpD1ypASozpmT/E0iPtmFIB46ZmdtAc9eNBvH0H/ZpiBw==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+  <link rel="stylesheet" href="css/main.css" />
+</head>
+<body class="page-noticia">
+  
+  <include src="includes/header.html"></include>
+
+  <main class="page-wrapper article-page">
+    <section class="article-hero">
+      <div class="article-hero-visual">
+        <img src="assets/dark pottery studio.jpg" class="w-full h-full object-cover" alt="Icono Artículo">
+      </div>
+      <div>
+        <p class="eyebrow">Artículo</p>
+        <h1 class="text-4xl font-bold">La feria artesanal que transforma el oficio local</h1>
+        <p class="opacity-70">by Author One</p>
+      </div>
+    </section>
+
+    <article class="bg-white rounded-[1.25rem] shadow-sm transition-transform duration-200 hover:-translate-y-1 overflow-hidden">
+      <div class="article-body">
+        <div class="space-y-8">
+          <header>
+            <span class="badge-secondary">Noticia</span>
+            <h1 class="text-3xl font-bold mb-4">La feria artesanal que transforma el oficio local</h1>
+            <p class="text-lg font-medium text-secondary italic">Cuatro espacios, dos salas de taller y una plaza para el mercado: un fin de semana para recuperarnos creativamente.</p>
+          </header>
+
+          <figure class="article-figure">
+            <img src="assets/proyecto_ceramica.jpg" class="w-full aspect-video object-cover" alt="Detalle hands" />
+            <figcaption class="p-4 bg-white/50 text-sm italic">Participantes de un taller de cerámica experimental.</figcaption>
+          </figure>
+
+          <section class="article-copy">
+            <p>Durante dos jornadas, el casco antiguo se convierte en un laboratorio abierto donde los visitantes pueden entrar en contacto con procesos constructivos y materiales locales.</p>
+            <p>El primer bloque de actividades estará dedicado a la formación: talleres prácticos en cerámica, diseño textil y carpintería ligera.</p>
+            
+            <blockquote>“La artesanía contemporánea no es sólo tradición, es la oportunidad de repensar el futuro con manos y sensibilidad.”</blockquote>
+
+            <h2 class="text-2xl font-bold text-primary mt-10 mb-4">Actividades destacadas</h2>
+            <ul class="list-disc list-inside space-y-2 text-primary/70">
+              <li>Workshop intensivo de esmaltes vegetales.</li>
+              <li>Panel sobre moda ética y producción local.</li>
+              <li>Exhibición de piezas colaborativas entre artistas.</li>
+            </ul>
+          </section>
+        </div>
+
+        <aside class="space-y-6">
+          <include src="includes/note-card.html" locals='{"label": "Resumen", "text": "Nuestro objetivo es poner en valor el oficio con una propuesta creativa y conectada al territorio."}'></include>
+        </aside>
+      </div>
+    </article>
+  </main>
+
+  <include src="includes/footer.html"></include>
+</body>
+</html>
